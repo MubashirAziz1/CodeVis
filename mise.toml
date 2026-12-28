@@ -1,0 +1,33 @@
+[tools]
+rust = { version = "1.99.0", components = "rustfmt,clippy,rust-src" }
+python = "3.14"
+
+[tasks.check]
+description = "Format check, lint and test the workspace"
+run = [
+  "cargo fmt --all --check",
+  "cargo clippy --workspace --all-targets -- -D warnings",
+  "cargo test --workspace",
+]
+
+[tasks.parity]
+description = "Compare with the Rust original on code written in both languages"
+run = [
+  "cargo build --release -p codeviz-py",
+  "python tools/parity.py",
+]
+
+[tasks.drive]
+description = "Drive the viewer through every script and check what it shows"
+run = "python tools/drive.py suite"
+
+[tasks.demo-docs]
+description = "Regenerate the demo IR document"
+run = [
+  "cargo run -q -p codeviz-py -- analyze demo/fastapi-server -o demo/out/fastapi-server.json",
+  "cargo run -q -p codeviz-py -- validate demo/out/fastapi-server.json",
+]
+
+[tasks.demo]
+description = "Explore the Python demo, starting at POST /users/{id}/orders"
+run = "cargo run -p codeviz-py -- view demo/out/fastapi-server.json --focus 'POST /users/{id}/orders'"

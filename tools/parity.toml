@@ -1,0 +1,192 @@
+# Where the two languages differ in what the same program is. See parity.py.
+
+[[journeys]]
+about = "asynchronous"
+rust = "store.Store.refresh spawn asynchronous.{lambda#0} work.notify"
+python = "store.Store.refresh spawn work.drain_later work.notify"
+why = "a task is a call of a coroutine function here, an `async` block there"
+
+[[journeys]]
+about = "asynchronous.{lambda#0}"
+rust = "work.drain"
+why = "the `async` block above"
+
+[[journeys]]
+about = "managed"
+python = "work.session work.Timer.__enter__ store.Store.fetch work.Timer.__exit__ [work.wanted {work.price / -}]"
+why = "Python only: `with`, generators and comprehensions"
+
+[[journeys]]
+about = "model.Shape.area"
+python = "-"
+why = "a protocol's method has a body here, if an empty one; a trait's has none"
+
+[[journeys]]
+about = "recovered"
+python = "store.Store.load work.reject? {- / work.fallback} work.drain"
+why = "Python only: `try`, `except` and `finally`"
+
+[[journeys]]
+about = "together"
+python = "<dag>"
+why = "Python only: `asyncio.gather` and task groups"
+
+[[journeys]]
+about = "work.Timer.__enter__"
+python = "-"
+why = "used by `managed`"
+
+[[journeys]]
+about = "work.Timer.__exit__"
+python = "work.drain"
+why = "used by `managed`"
+
+[[journeys]]
+about = "work.drain_later"
+python = "work.drain"
+why = "the coroutine function that stands for it"
+
+[[journeys]]
+about = "work.fallback"
+python = "-"
+why = "used by `recovered`"
+
+[[journeys]]
+about = "work.reject"
+python = "!error"
+why = "used by `recovered`"
+
+[[journeys]]
+about = "work.session"
+python = "store.Store.open work.drain"
+why = "used by `managed`"
+
+[[journeys]]
+about = "work.total"
+rust = "work.price work.total.{lambda#0}"
+python = "work.price {!error / -}"
+why = "`.ok_or_else(|| ..)?` is an `if` that raises"
+
+[[journeys]]
+about = "work.total.{lambda#0}"
+rust = "-"
+why = "the closure of that `ok_or_else`"
+
+[[journeys]]
+about = "work.wanted"
+python = "-"
+why = "used by `managed`"
+
+[[demo]]
+about = "error.AppError.into_response"
+rust = "error.AppError.message error.AppError.status"
+python = "error.Invalid.message|error.NotFound.message error.Invalid.status|error.NotFound.status"
+why = "an enum matched in one method there, two exception classes here"
+
+[[demo]]
+about = "error.AppError.message"
+rust = "-"
+python = "!panic"
+why = "a base method that raises NotImplementedError"
+
+[[demo]]
+about = "error.AppError.status"
+rust = "-"
+python = "!panic"
+why = "a base method that raises NotImplementedError"
+
+[[demo]]
+about = "error.Invalid.message"
+python = "-"
+why = "a variant of the enum there, a class here"
+
+[[demo]]
+about = "error.Invalid.new"
+python = "-"
+why = "a variant of the enum there, a class here"
+
+[[demo]]
+about = "error.Invalid.status"
+python = "-"
+why = "a variant of the enum there, a class here"
+
+[[demo]]
+about = "error.NotFound.message"
+python = "-"
+why = "a variant of the enum there, a class here"
+
+[[demo]]
+about = "error.NotFound.new"
+python = "-"
+why = "a variant of the enum there, a class here"
+
+[[demo]]
+about = "error.NotFound.status"
+python = "-"
+why = "a variant of the enum there, a class here"
+
+[[demo]]
+about = "error.respond"
+python = "error.AppError.into_response"
+why = "FastAPI's exception handler; axum finds `IntoResponse` by type"
+
+[[demo]]
+about = "handlers.current_store"
+python = "-"
+why = "FastAPI's dependency; axum's `State` is an extractor of its own"
+
+[[demo]]
+about = "handlers.reorder"
+rust = "store.Store.order services.orders.place?"
+python = "store.Store.order {!error / -} services.orders.place?"
+why = "`.ok_or(..)?` is an `if` that raises"
+
+[[demo]]
+about = "main.<module>"
+python = "{main / -}"
+why = "the script that runs `main`"
+
+[[demo]]
+about = "routes.router"
+rust = "register handlers.health register handlers.create_user register handlers.get_user register handlers.place_order register handlers.reorder"
+python = "register error.respond register handlers.health register handlers.create_user register handlers.get_user register handlers.place_order register handlers.reorder"
+why = "registers the exception handler as well"
+
+[[demo]]
+about = "services.users.find_user"
+rust = "store.Store.user"
+python = "store.Store.user {!error / -}"
+why = "`.ok_or(..)` is an `if` that raises"
+
+[[demo]]
+about = "services.validation.looks_like_email"
+rust = "services.validation.looks_like_email.{lambda#0}"
+python = "-"
+why = "no closure is needed"
+
+[[demo]]
+about = "services.validation.looks_like_email.{lambda#0}"
+rust = "-"
+why = "the closure not needed"
+
+[[demo]]
+about = "store.Store.email_taken"
+rust = "register store.Store.email_taken.{lambda#0}"
+python = "-"
+why = "a generator expression is part of the function around it"
+
+[[demo]]
+about = "store.Store.email_taken.{lambda#0}"
+rust = "-"
+why = "the closure that is a generator expression here"
+
+[[demo]]
+about = "store.Store.new"
+python = "-"
+why = "a class is made by its `__init__`; a struct literal is no call"
+
+[[demo]]
+about = "store.Store.seeded"
+rust = "-"
+python = "store.Store.new"
+why = "a class is made by its `__init__`; a struct literal is no call"

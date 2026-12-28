@@ -1,0 +1,14 @@
+scenarios:
+  [0] ok: completes
+
+journey:
+   0-10   journeys.managed
+   1-4      work.session
+   2-3        Store.open
+   3-4        work.drain
+   4-5      Timer.__enter__
+   5-6      Store.fetch
+   6-8      Timer.__exit__
+   7-8        work.drain
+   8-9      work.wanted [loop]
+   9-10     work.price [loop]   when work.wanted(order) ⇒ then

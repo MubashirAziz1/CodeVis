@@ -1,0 +1,9 @@
+[project]
+name = "fastapi-server"
+version = "0.1.0"
+description = "Small layered FastAPI service used as a codeviz fixture."
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115", "uvicorn>=0.30"]
+
+[project.scripts]
+fastapi-server = "fastapi_server.main:main"

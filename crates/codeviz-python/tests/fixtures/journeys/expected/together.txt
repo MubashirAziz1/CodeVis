@@ -1,0 +1,7 @@
+scenarios:
+  [0] ok: completes
+
+journey:
+   0-2    journeys.together
+   1-2      Store.refresh
+   1-2      work.notify

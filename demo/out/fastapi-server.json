@@ -1,0 +1,2963 @@
+{
+  "schema": "codeviz/0.1",
+  "producer": {
+    "name": "codeviz-python",
+    "version": "0.1.0"
+  },
+  "root": "file://D:\\Mubashir\\Coding Projects\\Code-Explorer\\python-code_vis\\demo\\fastapi-server",
+  "units": [
+    {
+      "id": "python:fastapi_server",
+      "name": "fastapi_server",
+      "kind": "package",
+      "role": "group",
+      "location": {
+        "uri": "src/fastapi_server/__init__.py"
+      }
+    },
+    {
+      "id": "python:fastapi_server.error",
+      "name": "error",
+      "kind": "module",
+      "role": "group",
+      "parent": "python:fastapi_server",
+      "location": {
+        "uri": "src/fastapi_server/error.py"
+      }
+    },
+    {
+      "id": "python:fastapi_server.error.AppError",
+      "name": "AppError",
+      "kind": "class",
+      "role": "group",
+      "parent": "python:fastapi_server.error",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 5,
+          "start_col": 1,
+          "end_line": 14,
+          "end_col": 61
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "d5153600365ae635a1deeca1b080b967b1a7641881ddeac16ea222dc7b46c0c9"
+      },
+      "attributes": {
+        "bases": "Exception"
+      }
+    },
+    {
+      "id": "python:fastapi_server.error.AppError.into_response",
+      "name": "into_response",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.error.AppError",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 12,
+          "start_col": 5,
+          "end_line": 14,
+          "end_col": 61
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "9b61edbbdb3f9bed2e2a2bde9b6918b60e53876cbc015d8b94dd646b3e9d601f"
+      },
+      "attributes": {
+        "signature": "def into_response(self) -> JSONResponse"
+      },
+      "calls": [
+        {
+          "key": "self.message#0",
+          "text": "self.message",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.error.NotFound.message",
+              "certainty": "exact"
+            },
+            {
+              "unit": "python:fastapi_server.error.Invalid.message",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/error.py",
+            "range": {
+              "start_line": 13,
+              "start_col": 26,
+              "end_line": 13,
+              "end_col": 40
+            }
+          }
+        },
+        {
+          "key": "self.status#0",
+          "text": "self.status",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.error.NotFound.status",
+              "certainty": "exact"
+            },
+            {
+              "unit": "python:fastapi_server.error.Invalid.status",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/error.py",
+            "range": {
+              "start_line": 14,
+              "start_col": 47,
+              "end_line": 14,
+              "end_col": 60
+            }
+          }
+        },
+        {
+          "key": "JSONResponse#0",
+          "text": "JSONResponse",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/error.py",
+            "range": {
+              "start_line": 14,
+              "start_col": 16,
+              "end_line": 14,
+              "end_col": 61
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "self.message#0"
+        },
+        {
+          "step": "call",
+          "call": "self.status#0"
+        },
+        {
+          "step": "call",
+          "call": "JSONResponse#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.error.AppError.message",
+      "name": "message",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.error.AppError",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 9,
+          "start_col": 5,
+          "end_line": 10,
+          "end_col": 34
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "6baa81c005af409d58a5e7511acb0f5d8b68d4ac2476e17933889c9ab136a978"
+      },
+      "attributes": {
+        "signature": "def message(self) -> str"
+      },
+      "body": [
+        {
+          "step": "exit",
+          "kind": "panic",
+          "label": "NotImplementedError"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.error.AppError.status",
+      "name": "status",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.error.AppError",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 6,
+          "start_col": 5,
+          "end_line": 7,
+          "end_col": 34
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "9c7444bb4939d7cfa2c07d1aa6fd85e3d43b9690c880e8d91dc497c33f4f2282"
+      },
+      "attributes": {
+        "signature": "def status(self) -> int"
+      },
+      "body": [
+        {
+          "step": "exit",
+          "kind": "panic",
+          "label": "NotImplementedError"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.error.Invalid",
+      "name": "Invalid",
+      "kind": "class",
+      "role": "group",
+      "parent": "python:fastapi_server.error",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 29,
+          "start_col": 1,
+          "end_line": 38,
+          "end_col": 27
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "0c2775fd9bf21a22da2c624dbd49447e3792435150b3a8245695e6236fa3a455"
+      },
+      "attributes": {
+        "bases": "AppError"
+      }
+    },
+    {
+      "id": "python:fastapi_server.error.Invalid.__init__",
+      "name": "__init__",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.error.Invalid",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 30,
+          "start_col": 5,
+          "end_line": 32,
+          "end_col": 29
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "c557a916bd8cea18307e9c522420e06bb3f8f4b675781e72e9d09084016294c2"
+      },
+      "attributes": {
+        "signature": "def __init__(self, reason: str) -> None"
+      },
+      "calls": [
+        {
+          "key": ".__init__#0",
+          "text": ".__init__",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/error.py",
+            "range": {
+              "start_line": 31,
+              "start_col": 9,
+              "end_line": 31,
+              "end_col": 33
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": ".__init__#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.error.Invalid.message",
+      "name": "message",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.error.Invalid",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 37,
+          "start_col": 5,
+          "end_line": 38,
+          "end_col": 27
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "5e42e354213494a16ebdc4bed9acf2934480541de7a1e1c9212104bdacfc1e6a"
+      },
+      "attributes": {
+        "signature": "def message(self) -> str"
+      },
+      "body": []
+    },
+    {
+      "id": "python:fastapi_server.error.Invalid.status",
+      "name": "status",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.error.Invalid",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 34,
+          "start_col": 5,
+          "end_line": 35,
+          "end_col": 19
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "e6878bd99d0e3426ea707d6bfc473b449afbd9a3dbd02e4d9677b7e4e689972c"
+      },
+      "attributes": {
+        "signature": "def status(self) -> int"
+      },
+      "body": []
+    },
+    {
+      "id": "python:fastapi_server.error.NotFound",
+      "name": "NotFound",
+      "kind": "class",
+      "role": "group",
+      "parent": "python:fastapi_server.error",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 17,
+          "start_col": 1,
+          "end_line": 26,
+          "end_col": 40
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "dede4692d9d833242510fb093ee9b0d0592f49a971ac863d43f816b0e7a545e8"
+      },
+      "attributes": {
+        "bases": "AppError"
+      }
+    },
+    {
+      "id": "python:fastapi_server.error.NotFound.__init__",
+      "name": "__init__",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.error.NotFound",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 18,
+          "start_col": 5,
+          "end_line": 20,
+          "end_col": 25
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "6d793569feb7b9c3d949d919ecfa6057682a5541bd2b5672e1443e06b29f8d0e"
+      },
+      "attributes": {
+        "signature": "def __init__(self, what: str) -> None"
+      },
+      "calls": [
+        {
+          "key": ".__init__#0",
+          "text": ".__init__",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/error.py",
+            "range": {
+              "start_line": 19,
+              "start_col": 9,
+              "end_line": 19,
+              "end_col": 31
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": ".__init__#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.error.NotFound.message",
+      "name": "message",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.error.NotFound",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 25,
+          "start_col": 5,
+          "end_line": 26,
+          "end_col": 40
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "23739c196f3c25eb9b9af1a0bb4e69ab0ef83a2fc7b4bd7bc01e15a73d31381d"
+      },
+      "attributes": {
+        "signature": "def message(self) -> str"
+      },
+      "body": []
+    },
+    {
+      "id": "python:fastapi_server.error.NotFound.status",
+      "name": "status",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.error.NotFound",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 22,
+          "start_col": 5,
+          "end_line": 23,
+          "end_col": 19
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "fd22189c16b4a51336759d12df9c1a73033b77b9a0afe44e9e03867c655f70bb"
+      },
+      "attributes": {
+        "signature": "def status(self) -> int"
+      },
+      "body": []
+    },
+    {
+      "id": "python:fastapi_server.error.respond",
+      "name": "respond",
+      "kind": "async_fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.error",
+      "location": {
+        "uri": "src/fastapi_server/error.py",
+        "range": {
+          "start_line": 41,
+          "start_col": 1,
+          "end_line": 42,
+          "end_col": 33
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "1865c50bda44d6d7ca3c4589bd5a46e1a873ca86541cf5dcaf6653a615ab70d0"
+      },
+      "attributes": {
+        "signature": "async def respond(_request: Request, error: AppError) -> JSONResponse"
+      },
+      "calls": [
+        {
+          "key": "error.into_response#0",
+          "text": "error.into_response",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.error.AppError.into_response",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/error.py",
+            "range": {
+              "start_line": 42,
+              "start_col": 12,
+              "end_line": 42,
+              "end_col": 33
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "error.into_response#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.handlers",
+      "name": "handlers",
+      "kind": "module",
+      "role": "group",
+      "parent": "python:fastapi_server",
+      "location": {
+        "uri": "src/fastapi_server/handlers.py"
+      }
+    },
+    {
+      "id": "python:fastapi_server.handlers.create_user",
+      "name": "create_user",
+      "kind": "async_fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.handlers",
+      "location": {
+        "uri": "src/fastapi_server/handlers.py",
+        "range": {
+          "start_line": 26,
+          "start_col": 1,
+          "end_line": 27,
+          "end_col": 46
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "4a6f57e83475a7b165a9661b6ccd09aa8b2781917b7576916f5c599f353f39cd"
+      },
+      "attributes": {
+        "signature": "async def create_user(store: State, input: NewUser) -> User"
+      },
+      "calls": [
+        {
+          "key": "users.register#0",
+          "text": "users.register",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.users.register",
+              "certainty": "exact"
+            }
+          ],
+          "propagates": true,
+          "location": {
+            "uri": "src/fastapi_server/handlers.py",
+            "range": {
+              "start_line": 27,
+              "start_col": 18,
+              "end_line": 27,
+              "end_col": 46
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "users.register#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.handlers.current_store",
+      "name": "current_store",
+      "kind": "fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.handlers",
+      "location": {
+        "uri": "src/fastapi_server/handlers.py",
+        "range": {
+          "start_line": 11,
+          "start_col": 1,
+          "end_line": 12,
+          "end_col": 35
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "eca4903886ef142254e47643939a748133faabb7b858a5f695b110d527b59594"
+      },
+      "attributes": {
+        "signature": "def current_store(request: Request) -> Store"
+      },
+      "body": []
+    },
+    {
+      "id": "python:fastapi_server.handlers.get_user",
+      "name": "get_user",
+      "kind": "async_fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.handlers",
+      "location": {
+        "uri": "src/fastapi_server/handlers.py",
+        "range": {
+          "start_line": 22,
+          "start_col": 1,
+          "end_line": 23,
+          "end_col": 44
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "8d61c59167454656faf9270c9cc8d1f39f5c0076bb1cedfa045a24df147f4bba"
+      },
+      "attributes": {
+        "signature": "async def get_user(store: State, id: UserId) -> User"
+      },
+      "calls": [
+        {
+          "key": "users.find_user#0",
+          "text": "users.find_user",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.users.find_user",
+              "certainty": "exact"
+            }
+          ],
+          "propagates": true,
+          "location": {
+            "uri": "src/fastapi_server/handlers.py",
+            "range": {
+              "start_line": 23,
+              "start_col": 18,
+              "end_line": 23,
+              "end_col": 44
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "users.find_user#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.handlers.health",
+      "name": "health",
+      "kind": "async_fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.handlers",
+      "location": {
+        "uri": "src/fastapi_server/handlers.py",
+        "range": {
+          "start_line": 18,
+          "start_col": 1,
+          "end_line": 19,
+          "end_col": 16
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "dd814e6aa8e3a4f52c4fa3805a12d196f6ae4b88607a5b1869fc162e738998d2"
+      },
+      "attributes": {
+        "signature": "async def health() -> str"
+      },
+      "body": []
+    },
+    {
+      "id": "python:fastapi_server.handlers.place_order",
+      "name": "place_order",
+      "kind": "async_fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.handlers",
+      "location": {
+        "uri": "src/fastapi_server/handlers.py",
+        "range": {
+          "start_line": 30,
+          "start_col": 1,
+          "end_line": 31,
+          "end_col": 48
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "711e331236f243867c937b56e7ee072ce6a53dc306757c0336c8ac3ae3152b71"
+      },
+      "attributes": {
+        "signature": "async def place_order(store: State, id: UserId, input: NewOrder) -> Order"
+      },
+      "calls": [
+        {
+          "key": "orders.place#0",
+          "text": "orders.place",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.orders.place",
+              "certainty": "exact"
+            }
+          ],
+          "propagates": true,
+          "location": {
+            "uri": "src/fastapi_server/handlers.py",
+            "range": {
+              "start_line": 31,
+              "start_col": 18,
+              "end_line": 31,
+              "end_col": 48
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "orders.place#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.handlers.reorder",
+      "name": "reorder",
+      "kind": "async_fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.handlers",
+      "location": {
+        "uri": "src/fastapi_server/handlers.py",
+        "range": {
+          "start_line": 34,
+          "start_col": 1,
+          "end_line": 39,
+          "end_col": 62
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "f8f39a99591a9137bc046f32c080b319260463626110d793a5798c7bc1df9a73"
+      },
+      "attributes": {
+        "signature": "async def reorder(store: State, id: OrderId) -> Order"
+      },
+      "calls": [
+        {
+          "key": "store.order#0",
+          "text": "store.order",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.store.Store.order",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/handlers.py",
+            "range": {
+              "start_line": 35,
+              "start_col": 22,
+              "end_line": 35,
+              "end_col": 37
+            }
+          }
+        },
+        {
+          "key": "NotFound#0",
+          "text": "NotFound",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.error.NotFound.__init__",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/handlers.py",
+            "range": {
+              "start_line": 37,
+              "start_col": 15,
+              "end_line": 37,
+              "end_col": 32
+            }
+          }
+        },
+        {
+          "key": "orders.place#0",
+          "text": "orders.place",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.orders.place",
+              "certainty": "exact"
+            }
+          ],
+          "propagates": true,
+          "location": {
+            "uri": "src/fastapi_server/handlers.py",
+            "range": {
+              "start_line": 39,
+              "start_col": 18,
+              "end_line": 39,
+              "end_col": 62
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "store.order#0"
+        },
+        {
+          "step": "branch",
+          "guard": "previous is None",
+          "arms": [
+            {
+              "label": "then",
+              "body": [
+                {
+                  "step": "call",
+                  "call": "NotFound#0"
+                },
+                {
+                  "step": "exit",
+                  "kind": "error",
+                  "label": "NotFound(\"order\")"
+                }
+              ]
+            },
+            {
+              "label": "else",
+              "body": []
+            }
+          ]
+        },
+        {
+          "step": "call",
+          "call": "orders.place#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.main",
+      "name": "main",
+      "kind": "module",
+      "role": "group",
+      "parent": "python:fastapi_server",
+      "location": {
+        "uri": "src/fastapi_server/main.py"
+      },
+      "doc": "A deliberately layered FastAPI service: routes -> handlers -> services -> store. The twin of the original's `demo/axum-server`: the same modules, functions and rules."
+    },
+    {
+      "id": "python:fastapi_server.main.<module>",
+      "name": "<module>",
+      "kind": "script",
+      "role": "invocable",
+      "parent": "python:fastapi_server.main",
+      "location": {
+        "uri": "src/fastapi_server/main.py",
+        "range": {
+          "start_line": 1,
+          "start_col": 1,
+          "end_line": 26,
+          "end_col": 1
+        }
+      },
+      "calls": [
+        {
+          "key": "logging.getLogger#0",
+          "text": "logging.getLogger",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/main.py",
+            "range": {
+              "start_line": 13,
+              "start_col": 7,
+              "end_line": 13,
+              "end_col": 34
+            }
+          }
+        },
+        {
+          "key": "main#0",
+          "text": "main",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.main.main",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/main.py",
+            "range": {
+              "start_line": 25,
+              "start_col": 5,
+              "end_line": 25,
+              "end_col": 11
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "logging.getLogger#0"
+        },
+        {
+          "step": "branch",
+          "guard": "__name__ == \"__main__\"",
+          "arms": [
+            {
+              "label": "then",
+              "body": [
+                {
+                  "step": "call",
+                  "call": "main#0"
+                }
+              ]
+            },
+            {
+              "label": "else",
+              "body": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.main.main",
+      "name": "main",
+      "kind": "fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.main",
+      "location": {
+        "uri": "src/fastapi_server/main.py",
+        "range": {
+          "start_line": 16,
+          "start_col": 1,
+          "end_line": 21,
+          "end_col": 50
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "06c417ae58c3565ee6884a713f4ec8c8f5552e0951e09b01882b614c96459c4f"
+      },
+      "attributes": {
+        "signature": "def main() -> None"
+      },
+      "calls": [
+        {
+          "key": "logging.basicConfig#0",
+          "text": "logging.basicConfig",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/main.py",
+            "range": {
+              "start_line": 17,
+              "start_col": 5,
+              "end_line": 17,
+              "end_col": 44
+            }
+          }
+        },
+        {
+          "key": "Store.seeded#0",
+          "text": "Store.seeded",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.store.Store.seeded",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/main.py",
+            "range": {
+              "start_line": 19,
+              "start_col": 25,
+              "end_line": 19,
+              "end_col": 39
+            }
+          }
+        },
+        {
+          "key": "routes.router#0",
+          "text": "routes.router",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.routes.router",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/main.py",
+            "range": {
+              "start_line": 19,
+              "start_col": 11,
+              "end_line": 19,
+              "end_col": 40
+            }
+          }
+        },
+        {
+          "key": "log.info#0",
+          "text": "log.info",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/main.py",
+            "range": {
+              "start_line": 20,
+              "start_col": 5,
+              "end_line": 20,
+              "end_col": 26
+            }
+          }
+        },
+        {
+          "key": "uvicorn.run#0",
+          "text": "uvicorn.run",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/main.py",
+            "range": {
+              "start_line": 21,
+              "start_col": 5,
+              "end_line": 21,
+              "end_col": 50
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "logging.basicConfig#0"
+        },
+        {
+          "step": "call",
+          "call": "Store.seeded#0"
+        },
+        {
+          "step": "call",
+          "call": "routes.router#0"
+        },
+        {
+          "step": "call",
+          "call": "log.info#0"
+        },
+        {
+          "step": "call",
+          "call": "uvicorn.run#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.models",
+      "name": "models",
+      "kind": "module",
+      "role": "group",
+      "parent": "python:fastapi_server",
+      "location": {
+        "uri": "src/fastapi_server/models.py"
+      }
+    },
+    {
+      "id": "python:fastapi_server.models.NewOrder",
+      "name": "NewOrder",
+      "kind": "class",
+      "role": "group",
+      "parent": "python:fastapi_server.models",
+      "location": {
+        "uri": "src/fastapi_server/models.py",
+        "range": {
+          "start_line": 30,
+          "start_col": 1,
+          "end_line": 32,
+          "end_col": 18
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "3411490a867a723cdcfc9c8c26e7bc69dbde53a127807f3eb73b65a3c5a30353"
+      }
+    },
+    {
+      "id": "python:fastapi_server.models.NewUser",
+      "name": "NewUser",
+      "kind": "class",
+      "role": "group",
+      "parent": "python:fastapi_server.models",
+      "location": {
+        "uri": "src/fastapi_server/models.py",
+        "range": {
+          "start_line": 24,
+          "start_col": 1,
+          "end_line": 26,
+          "end_col": 15
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "0a585aa6b468582ac39ba1ef9e1a09857fe76acadbed56e94c4b3ccecd4d9939"
+      }
+    },
+    {
+      "id": "python:fastapi_server.models.Order",
+      "name": "Order",
+      "kind": "class",
+      "role": "group",
+      "parent": "python:fastapi_server.models",
+      "location": {
+        "uri": "src/fastapi_server/models.py",
+        "range": {
+          "start_line": 15,
+          "start_col": 1,
+          "end_line": 20,
+          "end_col": 21
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "d1451f60e1bea0276ea57a41320b9c9ffbd35c4c18714a1c791e94b8fa2d0a31"
+      }
+    },
+    {
+      "id": "python:fastapi_server.models.User",
+      "name": "User",
+      "kind": "class",
+      "role": "group",
+      "parent": "python:fastapi_server.models",
+      "location": {
+        "uri": "src/fastapi_server/models.py",
+        "range": {
+          "start_line": 8,
+          "start_col": 1,
+          "end_line": 11,
+          "end_col": 15
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "ad7243014b97e48ebb3e543324a14dd776fe299b44be292488c509bcc390fc9a"
+      }
+    },
+    {
+      "id": "python:fastapi_server.routes",
+      "name": "routes",
+      "kind": "module",
+      "role": "group",
+      "parent": "python:fastapi_server",
+      "location": {
+        "uri": "src/fastapi_server/routes.py"
+      }
+    },
+    {
+      "id": "python:fastapi_server.routes.router",
+      "name": "router",
+      "kind": "fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.routes",
+      "location": {
+        "uri": "src/fastapi_server/routes.py",
+        "range": {
+          "start_line": 8,
+          "start_col": 1,
+          "end_line": 17,
+          "end_col": 15
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "79bf4d62811e4b314ae56a2825adba04fc5df968b7c308e4d736340ac50bb62b"
+      },
+      "attributes": {
+        "signature": "def router(store: Store) -> FastAPI"
+      },
+      "calls": [
+        {
+          "key": "FastAPI#0",
+          "text": "FastAPI",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 9,
+              "start_col": 11,
+              "end_line": 9,
+              "end_col": 20
+            }
+          }
+        },
+        {
+          "key": "app.add_exception_handler#0",
+          "text": "app.add_exception_handler",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 11,
+              "start_col": 5,
+              "end_line": 11,
+              "end_col": 49
+            }
+          }
+        },
+        {
+          "key": "respond#0",
+          "text": "respond",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.error.respond",
+              "certainty": "exact"
+            }
+          ],
+          "mode": "register",
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 11,
+              "start_col": 41,
+              "end_line": 11,
+              "end_col": 48
+            }
+          }
+        },
+        {
+          "key": "app.add_api_route#0",
+          "text": "app.add_api_route",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 12,
+              "start_col": 5,
+              "end_line": 12,
+              "end_col": 50
+            }
+          }
+        },
+        {
+          "key": "handlers.health#0",
+          "text": "handlers.health",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.handlers.health",
+              "certainty": "exact"
+            }
+          ],
+          "mode": "register",
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 12,
+              "start_col": 34,
+              "end_line": 12,
+              "end_col": 49
+            }
+          }
+        },
+        {
+          "key": "app.add_api_route#1",
+          "text": "app.add_api_route",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 13,
+              "start_col": 5,
+              "end_line": 13,
+              "end_col": 72
+            }
+          }
+        },
+        {
+          "key": "handlers.create_user#0",
+          "text": "handlers.create_user",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.handlers.create_user",
+              "certainty": "exact"
+            }
+          ],
+          "mode": "register",
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 13,
+              "start_col": 33,
+              "end_line": 13,
+              "end_col": 53
+            }
+          }
+        },
+        {
+          "key": "app.add_api_route#2",
+          "text": "app.add_api_route",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 14,
+              "start_col": 5,
+              "end_line": 14,
+              "end_col": 56
+            }
+          }
+        },
+        {
+          "key": "handlers.get_user#0",
+          "text": "handlers.get_user",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.handlers.get_user",
+              "certainty": "exact"
+            }
+          ],
+          "mode": "register",
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 14,
+              "start_col": 38,
+              "end_line": 14,
+              "end_col": 55
+            }
+          }
+        },
+        {
+          "key": "app.add_api_route#3",
+          "text": "app.add_api_route",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 15,
+              "start_col": 5,
+              "end_line": 15,
+              "end_col": 84
+            }
+          }
+        },
+        {
+          "key": "handlers.place_order#0",
+          "text": "handlers.place_order",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.handlers.place_order",
+              "certainty": "exact"
+            }
+          ],
+          "mode": "register",
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 15,
+              "start_col": 45,
+              "end_line": 15,
+              "end_col": 65
+            }
+          }
+        },
+        {
+          "key": "app.add_api_route#4",
+          "text": "app.add_api_route",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 16,
+              "start_col": 5,
+              "end_line": 16,
+              "end_col": 82
+            }
+          }
+        },
+        {
+          "key": "handlers.reorder#0",
+          "text": "handlers.reorder",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.handlers.reorder",
+              "certainty": "exact"
+            }
+          ],
+          "mode": "register",
+          "location": {
+            "uri": "src/fastapi_server/routes.py",
+            "range": {
+              "start_line": 16,
+              "start_col": 47,
+              "end_line": 16,
+              "end_col": 63
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "FastAPI#0"
+        },
+        {
+          "step": "call",
+          "call": "app.add_exception_handler#0"
+        },
+        {
+          "step": "call",
+          "call": "respond#0"
+        },
+        {
+          "step": "call",
+          "call": "app.add_api_route#0"
+        },
+        {
+          "step": "call",
+          "call": "handlers.health#0"
+        },
+        {
+          "step": "call",
+          "call": "app.add_api_route#1"
+        },
+        {
+          "step": "call",
+          "call": "handlers.create_user#0"
+        },
+        {
+          "step": "call",
+          "call": "app.add_api_route#2"
+        },
+        {
+          "step": "call",
+          "call": "handlers.get_user#0"
+        },
+        {
+          "step": "call",
+          "call": "app.add_api_route#3"
+        },
+        {
+          "step": "call",
+          "call": "handlers.place_order#0"
+        },
+        {
+          "step": "call",
+          "call": "app.add_api_route#4"
+        },
+        {
+          "step": "call",
+          "call": "handlers.reorder#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.services",
+      "name": "services",
+      "kind": "package",
+      "role": "group",
+      "parent": "python:fastapi_server",
+      "location": {
+        "uri": "src/fastapi_server/services/__init__.py"
+      }
+    },
+    {
+      "id": "python:fastapi_server.services.orders",
+      "name": "orders",
+      "kind": "module",
+      "role": "group",
+      "parent": "python:fastapi_server.services",
+      "location": {
+        "uri": "src/fastapi_server/services/orders.py"
+      }
+    },
+    {
+      "id": "python:fastapi_server.services.orders.place",
+      "name": "place",
+      "kind": "async_fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.services.orders",
+      "location": {
+        "uri": "src/fastapi_server/services/orders.py",
+        "range": {
+          "start_line": 10,
+          "start_col": 1,
+          "end_line": 16,
+          "end_col": 17
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "9a8deae33a3942b6344d9d67057d13c7877b57a871b4c04e8f590b57c2d019b4"
+      },
+      "attributes": {
+        "signature": "async def place(store: Store, user_id: UserId, input: NewOrder) -> Order"
+      },
+      "calls": [
+        {
+          "key": "users.find_user#0",
+          "text": "users.find_user",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.users.find_user",
+              "certainty": "exact"
+            }
+          ],
+          "propagates": true,
+          "location": {
+            "uri": "src/fastapi_server/services/orders.py",
+            "range": {
+              "start_line": 11,
+              "start_col": 18,
+              "end_line": 11,
+              "end_col": 49
+            }
+          }
+        },
+        {
+          "key": "validation.check_quantity#0",
+          "text": "validation.check_quantity",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.validation.check_quantity",
+              "certainty": "exact"
+            }
+          ],
+          "propagates": true,
+          "location": {
+            "uri": "src/fastapi_server/services/orders.py",
+            "range": {
+              "start_line": 12,
+              "start_col": 16,
+              "end_line": 12,
+              "end_col": 57
+            }
+          }
+        },
+        {
+          "key": "pricing.quote#0",
+          "text": "pricing.quote",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.pricing.quote",
+              "certainty": "exact"
+            }
+          ],
+          "propagates": true,
+          "location": {
+            "uri": "src/fastapi_server/services/orders.py",
+            "range": {
+              "start_line": 13,
+              "start_col": 19,
+              "end_line": 13,
+              "end_col": 53
+            }
+          }
+        },
+        {
+          "key": "store.insert_order#0",
+          "text": "store.insert_order",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.store.Store.insert_order",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/orders.py",
+            "range": {
+              "start_line": 14,
+              "start_col": 19,
+              "end_line": 14,
+              "end_col": 80
+            }
+          }
+        },
+        {
+          "key": "log.info#0",
+          "text": "log.info",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/services/orders.py",
+            "range": {
+              "start_line": 15,
+              "start_col": 5,
+              "end_line": 15,
+              "end_col": 80
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "users.find_user#0"
+        },
+        {
+          "step": "call",
+          "call": "validation.check_quantity#0"
+        },
+        {
+          "step": "call",
+          "call": "pricing.quote#0"
+        },
+        {
+          "step": "call",
+          "call": "store.insert_order#0"
+        },
+        {
+          "step": "call",
+          "call": "log.info#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.services.pricing",
+      "name": "pricing",
+      "kind": "module",
+      "role": "group",
+      "parent": "python:fastapi_server.services",
+      "location": {
+        "uri": "src/fastapi_server/services/pricing.py"
+      }
+    },
+    {
+      "id": "python:fastapi_server.services.pricing.apply_discount",
+      "name": "apply_discount",
+      "kind": "fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.services.pricing",
+      "location": {
+        "uri": "src/fastapi_server/services/pricing.py",
+        "range": {
+          "start_line": 22,
+          "start_col": 1,
+          "end_line": 26,
+          "end_col": 24
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "7281eed2322994919f3181310bf23734e5aa33e556cf6f77321d8e6c391abe2f"
+      },
+      "attributes": {
+        "signature": "def apply_discount(subtotal: int, quantity: int) -> int"
+      },
+      "calls": [
+        {
+          "key": "bulk_discount#0",
+          "text": "bulk_discount",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.pricing.bulk_discount",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/pricing.py",
+            "range": {
+              "start_line": 24,
+              "start_col": 27,
+              "end_line": 24,
+              "end_col": 50
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "branch",
+          "guard": "quantity >= BULK_THRESHOLD",
+          "arms": [
+            {
+              "label": "then",
+              "body": [
+                {
+                  "step": "call",
+                  "call": "bulk_discount#0"
+                }
+              ]
+            },
+            {
+              "label": "else",
+              "body": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.services.pricing.bulk_discount",
+      "name": "bulk_discount",
+      "kind": "fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.services.pricing",
+      "location": {
+        "uri": "src/fastapi_server/services/pricing.py",
+        "range": {
+          "start_line": 29,
+          "start_col": 1,
+          "end_line": 30,
+          "end_col": 26
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "dea62de532031bd37d2a4d2695aadb077329d668be15f043bfc3e5542930d662"
+      },
+      "attributes": {
+        "signature": "def bulk_discount(subtotal: int) -> int"
+      },
+      "body": []
+    },
+    {
+      "id": "python:fastapi_server.services.pricing.quote",
+      "name": "quote",
+      "kind": "fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.services.pricing",
+      "location": {
+        "uri": "src/fastapi_server/services/pricing.py",
+        "range": {
+          "start_line": 6,
+          "start_col": 1,
+          "end_line": 9,
+          "end_col": 46
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "b0ed2fb6edaef811513208df4f4b163a0392a6aafd386ca1f77a907d17f0463b"
+      },
+      "attributes": {
+        "signature": "def quote(sku: str, quantity: int) -> int"
+      },
+      "calls": [
+        {
+          "key": "unit_price#0",
+          "text": "unit_price",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.pricing.unit_price",
+              "certainty": "exact"
+            }
+          ],
+          "propagates": true,
+          "location": {
+            "uri": "src/fastapi_server/services/pricing.py",
+            "range": {
+              "start_line": 7,
+              "start_col": 12,
+              "end_line": 7,
+              "end_col": 27
+            }
+          }
+        },
+        {
+          "key": "apply_discount#0",
+          "text": "apply_discount",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.pricing.apply_discount",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/pricing.py",
+            "range": {
+              "start_line": 9,
+              "start_col": 12,
+              "end_line": 9,
+              "end_col": 46
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "unit_price#0"
+        },
+        {
+          "step": "call",
+          "call": "apply_discount#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.services.pricing.unit_price",
+      "name": "unit_price",
+      "kind": "fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.services.pricing",
+      "location": {
+        "uri": "src/fastapi_server/services/pricing.py",
+        "range": {
+          "start_line": 12,
+          "start_col": 1,
+          "end_line": 19,
+          "end_col": 50
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "025be13c3b572077b0ca48eccd3a873da543b8e7655a1dcac11eddbb687875c8"
+      },
+      "attributes": {
+        "signature": "def unit_price(sku: str) -> int"
+      },
+      "calls": [
+        {
+          "key": "Invalid#0",
+          "text": "Invalid",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.error.Invalid.__init__",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/pricing.py",
+            "range": {
+              "start_line": 19,
+              "start_col": 19,
+              "end_line": 19,
+              "end_col": 50
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "branch",
+          "guard": "match sku",
+          "arms": [
+            {
+              "label": "\"widget\"",
+              "body": []
+            },
+            {
+              "label": "\"gadget\"",
+              "body": []
+            },
+            {
+              "label": "other",
+              "body": [
+                {
+                  "step": "call",
+                  "call": "Invalid#0"
+                },
+                {
+                  "step": "exit",
+                  "kind": "error",
+                  "label": "Invalid(f\"unknown sku {other}\")"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.services.users",
+      "name": "users",
+      "kind": "module",
+      "role": "group",
+      "parent": "python:fastapi_server.services",
+      "location": {
+        "uri": "src/fastapi_server/services/users.py"
+      }
+    },
+    {
+      "id": "python:fastapi_server.services.users.find_user",
+      "name": "find_user",
+      "kind": "async_fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.services.users",
+      "location": {
+        "uri": "src/fastapi_server/services/users.py",
+        "range": {
+          "start_line": 11,
+          "start_col": 1,
+          "end_line": 15,
+          "end_col": 16
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "6b7ffe796df7ac719f63d52b290922e2dc62804bb967ea6848127ab9325a3d8f"
+      },
+      "attributes": {
+        "signature": "async def find_user(store: Store, id: UserId) -> User"
+      },
+      "calls": [
+        {
+          "key": "store.user#0",
+          "text": "store.user",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.store.Store.user",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/users.py",
+            "range": {
+              "start_line": 12,
+              "start_col": 18,
+              "end_line": 12,
+              "end_col": 32
+            }
+          }
+        },
+        {
+          "key": "NotFound#0",
+          "text": "NotFound",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.error.NotFound.__init__",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/users.py",
+            "range": {
+              "start_line": 14,
+              "start_col": 15,
+              "end_line": 14,
+              "end_col": 31
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "store.user#0"
+        },
+        {
+          "step": "branch",
+          "guard": "user is None",
+          "arms": [
+            {
+              "label": "then",
+              "body": [
+                {
+                  "step": "call",
+                  "call": "NotFound#0"
+                },
+                {
+                  "step": "exit",
+                  "kind": "error",
+                  "label": "NotFound(\"user\")"
+                }
+              ]
+            },
+            {
+              "label": "else",
+              "body": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.services.users.register",
+      "name": "register",
+      "kind": "async_fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.services.users",
+      "location": {
+        "uri": "src/fastapi_server/services/users.py",
+        "range": {
+          "start_line": 18,
+          "start_col": 1,
+          "end_line": 25,
+          "end_col": 16
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "3aae79c434435712bf330d0121510db1f94cf3e87045ff9fd04c11a2851cca92"
+      },
+      "attributes": {
+        "signature": "async def register(store: Store, input: NewUser) -> User"
+      },
+      "calls": [
+        {
+          "key": "validation.normalize_name#0",
+          "text": "validation.normalize_name",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.validation.normalize_name",
+              "certainty": "exact"
+            }
+          ],
+          "propagates": true,
+          "location": {
+            "uri": "src/fastapi_server/services/users.py",
+            "range": {
+              "start_line": 19,
+              "start_col": 12,
+              "end_line": 19,
+              "end_col": 49
+            }
+          }
+        },
+        {
+          "key": "validation.normalize_email#0",
+          "text": "validation.normalize_email",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.validation.normalize_email",
+              "certainty": "exact"
+            }
+          ],
+          "propagates": true,
+          "location": {
+            "uri": "src/fastapi_server/services/users.py",
+            "range": {
+              "start_line": 20,
+              "start_col": 13,
+              "end_line": 20,
+              "end_col": 52
+            }
+          }
+        },
+        {
+          "key": "store.email_taken#0",
+          "text": "store.email_taken",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.store.Store.email_taken",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/users.py",
+            "range": {
+              "start_line": 21,
+              "start_col": 14,
+              "end_line": 21,
+              "end_col": 38
+            }
+          }
+        },
+        {
+          "key": "Invalid#0",
+          "text": "Invalid",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.error.Invalid.__init__",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/users.py",
+            "range": {
+              "start_line": 22,
+              "start_col": 15,
+              "end_line": 22,
+              "end_col": 56
+            }
+          }
+        },
+        {
+          "key": "store.insert_user#0",
+          "text": "store.insert_user",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.store.Store.insert_user",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/users.py",
+            "range": {
+              "start_line": 23,
+              "start_col": 18,
+              "end_line": 23,
+              "end_col": 48
+            }
+          }
+        },
+        {
+          "key": "log.info#0",
+          "text": "log.info",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/services/users.py",
+            "range": {
+              "start_line": 24,
+              "start_col": 5,
+              "end_line": 24,
+              "end_col": 44
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "validation.normalize_name#0"
+        },
+        {
+          "step": "call",
+          "call": "validation.normalize_email#0"
+        },
+        {
+          "step": "call",
+          "call": "store.email_taken#0"
+        },
+        {
+          "step": "branch",
+          "guard": "await store.email_taken(email)",
+          "arms": [
+            {
+              "label": "then",
+              "body": [
+                {
+                  "step": "call",
+                  "call": "Invalid#0"
+                },
+                {
+                  "step": "exit",
+                  "kind": "error",
+                  "label": "Invalid(f\"{email} is already registered\")"
+                }
+              ]
+            },
+            {
+              "label": "else",
+              "body": []
+            }
+          ]
+        },
+        {
+          "step": "call",
+          "call": "store.insert_user#0"
+        },
+        {
+          "step": "call",
+          "call": "log.info#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.services.validation",
+      "name": "validation",
+      "kind": "module",
+      "role": "group",
+      "parent": "python:fastapi_server.services",
+      "location": {
+        "uri": "src/fastapi_server/services/validation.py"
+      }
+    },
+    {
+      "id": "python:fastapi_server.services.validation.check_quantity",
+      "name": "check_quantity",
+      "kind": "fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.services.validation",
+      "location": {
+        "uri": "src/fastapi_server/services/validation.py",
+        "range": {
+          "start_line": 20,
+          "start_col": 1,
+          "end_line": 23,
+          "end_col": 20
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "a6cb81c28450c82bd58605de4ba5f774bdc08f5110b0fd1d4a0f855d2e7e546b"
+      },
+      "attributes": {
+        "signature": "def check_quantity(quantity: int) -> int"
+      },
+      "calls": [
+        {
+          "key": "Invalid#0",
+          "text": "Invalid",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.error.Invalid.__init__",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/validation.py",
+            "range": {
+              "start_line": 22,
+              "start_col": 15,
+              "end_line": 22,
+              "end_col": 72
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "branch",
+          "guard": "quantity == 0 or quantity > MAX_QUANTITY",
+          "arms": [
+            {
+              "label": "then",
+              "body": [
+                {
+                  "step": "call",
+                  "call": "Invalid#0"
+                },
+                {
+                  "step": "exit",
+                  "kind": "error",
+                  "label": "Invalid(f\"quantity must be between 1 and {MAX_QUANTITY}\")"
+                }
+              ]
+            },
+            {
+              "label": "else",
+              "body": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.services.validation.looks_like_email",
+      "name": "looks_like_email",
+      "kind": "fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.services.validation",
+      "location": {
+        "uri": "src/fastapi_server/services/validation.py",
+        "range": {
+          "start_line": 26,
+          "start_col": 1,
+          "end_line": 28,
+          "end_col": 41
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "ce935c2e33dd5186ea3e7580a735e57aefcdc321fa7f4ed34582c782ef58009f"
+      },
+      "attributes": {
+        "signature": "def looks_like_email(candidate: str) -> bool"
+      },
+      "calls": [
+        {
+          "key": "candidate.partition#0",
+          "text": "candidate.partition",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/services/validation.py",
+            "range": {
+              "start_line": 27,
+              "start_col": 24,
+              "end_line": 27,
+              "end_col": 48
+            }
+          }
+        },
+        {
+          "key": "bool#0",
+          "text": "bool",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/services/validation.py",
+            "range": {
+              "start_line": 28,
+              "start_col": 12,
+              "end_line": 28,
+              "end_col": 23
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "candidate.partition#0"
+        },
+        {
+          "step": "call",
+          "call": "bool#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.services.validation.normalize_email",
+      "name": "normalize_email",
+      "kind": "fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.services.validation",
+      "location": {
+        "uri": "src/fastapi_server/services/validation.py",
+        "range": {
+          "start_line": 13,
+          "start_col": 1,
+          "end_line": 17,
+          "end_col": 17
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "2afffe2736d6177602c909ff0b5742a10796578001b4879b87e5d9f873ed0b85"
+      },
+      "attributes": {
+        "signature": "def normalize_email(raw: str) -> str"
+      },
+      "calls": [
+        {
+          "key": "raw.strip#0",
+          "text": "raw.strip",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/services/validation.py",
+            "range": {
+              "start_line": 14,
+              "start_col": 13,
+              "end_line": 14,
+              "end_col": 24
+            }
+          }
+        },
+        {
+          "key": ".lower#0",
+          "text": ".lower",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/services/validation.py",
+            "range": {
+              "start_line": 14,
+              "start_col": 13,
+              "end_line": 14,
+              "end_col": 32
+            }
+          }
+        },
+        {
+          "key": "looks_like_email#0",
+          "text": "looks_like_email",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.services.validation.looks_like_email",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/validation.py",
+            "range": {
+              "start_line": 15,
+              "start_col": 12,
+              "end_line": 15,
+              "end_col": 35
+            }
+          }
+        },
+        {
+          "key": "Invalid#0",
+          "text": "Invalid",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.error.Invalid.__init__",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/validation.py",
+            "range": {
+              "start_line": 16,
+              "start_col": 15,
+              "end_line": 16,
+              "end_col": 58
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "raw.strip#0"
+        },
+        {
+          "step": "call",
+          "call": ".lower#0"
+        },
+        {
+          "step": "call",
+          "call": "looks_like_email#0"
+        },
+        {
+          "step": "branch",
+          "guard": "not looks_like_email(email)",
+          "arms": [
+            {
+              "label": "then",
+              "body": [
+                {
+                  "step": "call",
+                  "call": "Invalid#0"
+                },
+                {
+                  "step": "exit",
+                  "kind": "error",
+                  "label": "Invalid(f\"{email} is not an email address\")"
+                }
+              ]
+            },
+            {
+              "label": "else",
+              "body": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.services.validation.normalize_name",
+      "name": "normalize_name",
+      "kind": "fn",
+      "role": "invocable",
+      "parent": "python:fastapi_server.services.validation",
+      "location": {
+        "uri": "src/fastapi_server/services/validation.py",
+        "range": {
+          "start_line": 6,
+          "start_col": 1,
+          "end_line": 10,
+          "end_col": 16
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "099a441f6cd4dd19a1ddab9f7fe27446f652177190e3d87534ae088260ed3393"
+      },
+      "attributes": {
+        "signature": "def normalize_name(raw: str) -> str"
+      },
+      "calls": [
+        {
+          "key": "raw.strip#0",
+          "text": "raw.strip",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/services/validation.py",
+            "range": {
+              "start_line": 7,
+              "start_col": 12,
+              "end_line": 7,
+              "end_col": 23
+            }
+          }
+        },
+        {
+          "key": "Invalid#0",
+          "text": "Invalid",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.error.Invalid.__init__",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/services/validation.py",
+            "range": {
+              "start_line": 9,
+              "start_col": 15,
+              "end_line": 9,
+              "end_col": 48
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "raw.strip#0"
+        },
+        {
+          "step": "branch",
+          "guard": "not name",
+          "arms": [
+            {
+              "label": "then",
+              "body": [
+                {
+                  "step": "call",
+                  "call": "Invalid#0"
+                },
+                {
+                  "step": "exit",
+                  "kind": "error",
+                  "label": "Invalid(\"name must not be empty\")"
+                }
+              ]
+            },
+            {
+              "label": "else",
+              "body": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.store",
+      "name": "store",
+      "kind": "module",
+      "role": "group",
+      "parent": "python:fastapi_server",
+      "location": {
+        "uri": "src/fastapi_server/store.py"
+      }
+    },
+    {
+      "id": "python:fastapi_server.store.Store",
+      "name": "Store",
+      "kind": "class",
+      "role": "group",
+      "parent": "python:fastapi_server.store",
+      "location": {
+        "uri": "src/fastapi_server/store.py",
+        "range": {
+          "start_line": 8,
+          "start_col": 1,
+          "end_line": 53,
+          "end_col": 30
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "e4e6144816d57aa891faf39c47de525929f6b69bcb08752686916e7e3f64aeec"
+      }
+    },
+    {
+      "id": "python:fastapi_server.store.Store.__init__",
+      "name": "__init__",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.store.Store",
+      "location": {
+        "uri": "src/fastapi_server/store.py",
+        "range": {
+          "start_line": 9,
+          "start_col": 5,
+          "end_line": 13,
+          "end_col": 35
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "39d8b379c85a406d3e99df22054b98a4c8e7c3429552067c6ae3a0bb87abd8d8"
+      },
+      "attributes": {
+        "signature": "def __init__(self, users: dict[UserId, User], next_id: int) -> None"
+      },
+      "calls": [
+        {
+          "key": "count#0",
+          "text": "count",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/store.py",
+            "range": {
+              "start_line": 12,
+              "start_col": 20,
+              "end_line": 12,
+              "end_col": 34
+            }
+          }
+        },
+        {
+          "key": "asyncio.Lock#0",
+          "text": "asyncio.Lock",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/store.py",
+            "range": {
+              "start_line": 13,
+              "start_col": 21,
+              "end_line": 13,
+              "end_col": 35
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "count#0"
+        },
+        {
+          "step": "call",
+          "call": "asyncio.Lock#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.store.Store.email_taken",
+      "name": "email_taken",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.store.Store",
+      "location": {
+        "uri": "src/fastapi_server/store.py",
+        "range": {
+          "start_line": 28,
+          "start_col": 5,
+          "end_line": 30,
+          "end_col": 76
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "0757dff534cb372e25502e4783d6a31f8c24441b7bd1a64cbd3c1e019786539d"
+      },
+      "attributes": {
+        "signature": "async def email_taken(self, email: str) -> bool"
+      },
+      "calls": [
+        {
+          "key": "self.users.values#0",
+          "text": "self.users.values",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/store.py",
+            "range": {
+              "start_line": 30,
+              "start_col": 56,
+              "end_line": 30,
+              "end_col": 75
+            }
+          }
+        },
+        {
+          "key": "any#0",
+          "text": "any",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/store.py",
+            "range": {
+              "start_line": 30,
+              "start_col": 20,
+              "end_line": 30,
+              "end_col": 76
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "self.users.values#0"
+        },
+        {
+          "step": "loop",
+          "label": "for user in self.users.values()",
+          "body": []
+        },
+        {
+          "step": "call",
+          "call": "any#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.store.Store.insert_order",
+      "name": "insert_order",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.store.Store",
+      "location": {
+        "uri": "src/fastapi_server/store.py",
+        "range": {
+          "start_line": 38,
+          "start_col": 5,
+          "end_line": 50,
+          "end_col": 21
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "9739db1fd0f6392866efd6cda336d1555b9a9927c0d8c49381f21a39c4ae0fa9"
+      },
+      "attributes": {
+        "signature": "async def insert_order( self, user_id: UserId, sku: str, quantity: int, total_cents: int ) -> Order"
+      },
+      "calls": [
+        {
+          "key": "self.next_id#0",
+          "text": "self.next_id",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.store.Store.next_id",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/store.py",
+            "range": {
+              "start_line": 42,
+              "start_col": 16,
+              "end_line": 42,
+              "end_col": 30
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "self.next_id#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.store.Store.insert_user",
+      "name": "insert_user",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.store.Store",
+      "location": {
+        "uri": "src/fastapi_server/store.py",
+        "range": {
+          "start_line": 32,
+          "start_col": 5,
+          "end_line": 36,
+          "end_col": 20
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "96249b43a096a92b8da62de1336e41e33144f91affb0a950cf347f76451af610"
+      },
+      "attributes": {
+        "signature": "async def insert_user(self, name: str, email: str) -> User"
+      },
+      "calls": [
+        {
+          "key": "self.next_id#0",
+          "text": "self.next_id",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.store.Store.next_id",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/store.py",
+            "range": {
+              "start_line": 33,
+              "start_col": 24,
+              "end_line": 33,
+              "end_col": 38
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "self.next_id#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.store.Store.next_id",
+      "name": "next_id",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.store.Store",
+      "location": {
+        "uri": "src/fastapi_server/store.py",
+        "range": {
+          "start_line": 52,
+          "start_col": 5,
+          "end_line": 53,
+          "end_col": 30
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "f9d686a6a5c4738cd1bc3f6b3faf40e1d4f52fc73aec3337dbc5a278578b2430"
+      },
+      "attributes": {
+        "signature": "def next_id(self) -> int"
+      },
+      "calls": [
+        {
+          "key": "next#0",
+          "text": "next",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/store.py",
+            "range": {
+              "start_line": 53,
+              "start_col": 16,
+              "end_line": 53,
+              "end_col": 30
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "next#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.store.Store.order",
+      "name": "order",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.store.Store",
+      "location": {
+        "uri": "src/fastapi_server/store.py",
+        "range": {
+          "start_line": 24,
+          "start_col": 5,
+          "end_line": 26,
+          "end_col": 39
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "93bb1292f032060323a20bcd58b5ef40cd82c0e2a5f62252340e3aa455b4e98f"
+      },
+      "attributes": {
+        "signature": "async def order(self, id: OrderId) -> Order | None"
+      },
+      "calls": [
+        {
+          "key": "self.orders.get#0",
+          "text": "self.orders.get",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/store.py",
+            "range": {
+              "start_line": 26,
+              "start_col": 20,
+              "end_line": 26,
+              "end_col": 39
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "self.orders.get#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.store.Store.seeded",
+      "name": "seeded",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.store.Store",
+      "location": {
+        "uri": "src/fastapi_server/store.py",
+        "range": {
+          "start_line": 15,
+          "start_col": 5,
+          "end_line": 18,
+          "end_col": 45
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "9da2acf546dee8c3013c321a105625ad6ca2207dfe423cd779c69a2603e19daa"
+      },
+      "attributes": {
+        "decorators": "@classmethod",
+        "signature": "def seeded(cls) -> Self"
+      },
+      "calls": [
+        {
+          "key": "cls#0",
+          "text": "cls",
+          "targets": [
+            {
+              "unit": "python:fastapi_server.store.Store.__init__",
+              "certainty": "exact"
+            }
+          ],
+          "location": {
+            "uri": "src/fastapi_server/store.py",
+            "range": {
+              "start_line": 18,
+              "start_col": 16,
+              "end_line": 18,
+              "end_col": 45
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "cls#0"
+        }
+      ]
+    },
+    {
+      "id": "python:fastapi_server.store.Store.user",
+      "name": "user",
+      "kind": "method",
+      "role": "invocable",
+      "parent": "python:fastapi_server.store.Store",
+      "location": {
+        "uri": "src/fastapi_server/store.py",
+        "range": {
+          "start_line": 20,
+          "start_col": 5,
+          "end_line": 22,
+          "end_col": 38
+        }
+      },
+      "content_hash": {
+        "algo": "codeviz-tokens-python-blake3",
+        "value": "a7eacf4b535681f72d66cbf512f2ef2593763844719b97d75c49ae40e3f436de"
+      },
+      "attributes": {
+        "signature": "async def user(self, id: UserId) -> User | None"
+      },
+      "calls": [
+        {
+          "key": "self.users.get#0",
+          "text": "self.users.get",
+          "targets": [],
+          "location": {
+            "uri": "src/fastapi_server/store.py",
+            "range": {
+              "start_line": 22,
+              "start_col": 20,
+              "end_line": 22,
+              "end_col": 38
+            }
+          }
+        }
+      ],
+      "body": [
+        {
+          "step": "call",
+          "call": "self.users.get#0"
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "unit": "python:fastapi_server.handlers.create_user",
+      "label": "POST /users",
+      "kind": "http"
+    },
+    {
+      "unit": "python:fastapi_server.handlers.get_user",
+      "label": "GET /users/{id}",
+      "kind": "http"
+    },
+    {
+      "unit": "python:fastapi_server.handlers.health",
+      "label": "GET /health",
+      "kind": "http"
+    },
+    {
+      "unit": "python:fastapi_server.handlers.place_order",
+      "label": "POST /users/{id}/orders",
+      "kind": "http"
+    },
+    {
+      "unit": "python:fastapi_server.handlers.reorder",
+      "label": "POST /orders/{id}/reorder",
+      "kind": "http"
+    },
+    {
+      "unit": "python:fastapi_server.main.main",
+      "label": "fastapi-server main",
+      "kind": "main"
+    }
+  ]
+}

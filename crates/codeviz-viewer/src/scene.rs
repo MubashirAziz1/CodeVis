@@ -1,0 +1,205 @@
+//! The 3D scene: one sphere per function, placed inside its module's sphere, and the
+//! systems that run each frame in order, from the pointer and the keys to what is
+//! drawn; with the keys that move the cursor and change what is shown.
+
+use bevy::{prelude::*, transform::TransformSystems};
+use bevy_egui::input::{egui_wants_any_keyboard_input, egui_wants_any_pointer_input};
+
+use crate::{
+    camera::{self, OrbitCamera},
+    explorer::{Explorer, Step},
+    framing::{self, GraphView},
+    graph_view::{self, NodeMaterials},
+    nucleus, pick,
+    ui::{self, Chrome, KeyHelp},
+};
+
+pub(crate) struct ScenePlugin;
+
+impl Plugin for ScenePlugin {
+    fn build(&self, app: &mut App) {
+        app.add_plugins((
+            MaterialPlugin::<graph_view::DotMaterial>::default(),
+            MaterialPlugin::<nucleus::SphereMaterial>::default(),
+        ))
+        .init_gizmo_group::<graph_view::Rings>()
+        .add_systems(
+            Startup,
+            (
+                graph_view::set_up_rings,
+                graph_view::create_node_materials,
+                nucleus::create_looks,
+                spawn_nodes,
+            )
+                .chain(),
+        )
+        .add_systems(
+            Update,
+            (
+                (
+                    pick::point,
+                    pick::click.run_if(not(egui_wants_any_pointer_input)),
+                )
+                    .chain(),
+                keyboard.run_if(not(egui_wants_any_keyboard_input)),
+                pick::double_click.run_if(not(egui_wants_any_pointer_input)),
+                pick::hover,
+                nucleus::place_bodies,
+                framing::frame,
+                graph_view::style_nodes,
+                graph_view::draw_graph,
+                nucleus::draw,
+            )
+                .chain(),
+        )
+        // Sized once the camera has moved for the frame, before anything is placed
+        // where it is drawn.
+        .add_systems(
+            PostUpdate,
+            (graph_view::size_nodes, nucleus::depth_fog)
+                .after(camera::remember_pose)
+                .before(TransformSystems::Propagate),
+        );
+    }
+}
+
+/// A function in the graph, by index into the codebase map's tiles.
+#[derive(Component, Debug)]
+pub(crate) struct Tile(pub(crate) usize);
+
+/// A sphere per function, sized by [`graph_view::size_nodes`].
+fn spawn_nodes(
+    mut commands: Commands,
+    mut meshes: ResMut<Assets<Mesh>>,
+    explorer: Res<Explorer>,
+    materials: Res<NodeMaterials>,
+) {
+    let mesh = meshes.add(
+        Sphere::new(0.5)
+            .mesh()
+            .ico(3)
+            .unwrap_or_else(|_| Sphere::new(0.5).mesh().uv(24, 16)),
+    );
+    let material = materials.0.values().next().cloned().unwrap_or_default();
+    for index in 0..explorer.map().tiles.len() {
+        let Some(at) = explorer.tile_point(index) else {
+            continue;
+        };
+        // What the pointer is on is worked out by `pick`, from where nodes show.
+        commands.spawn((
+            Tile(index),
+            Mesh3d(mesh.clone()),
+            MeshMaterial3d(material.clone()),
+            Transform::from_translation(at),
+        ));
+    }
+}
+
+/// The arrows walk the journey's call tree: left and right between the calls one
+/// caller makes, down into a call, up to its caller. The brackets step through time
+/// one call at a time, the way the journey actually runs.
+fn journey_step(keys: &ButtonInput<KeyCode>) -> Option<Step> {
+    [
+        (KeyCode::ArrowRight, Step::Next),
+        (KeyCode::ArrowLeft, Step::Previous),
+        (KeyCode::ArrowDown, Step::Child),
+        (KeyCode::ArrowUp, Step::Parent),
+        (KeyCode::BracketRight, Step::Into),
+        (KeyCode::BracketLeft, Step::Back),
+    ]
+    .into_iter()
+    .find(|&(key, _)| keys.just_pressed(key))
+    .map(|(_, step)| step)
+}
+
+/// The graph's keys: Backspace goes back to the view before and Shift+Backspace
+/// forward again.
+fn graph_navigation(keys: &ButtonInput<KeyCode>, explorer: &mut Explorer, shift: bool) {
+    if keys.just_pressed(KeyCode::Backspace) {
+        if shift {
+            explorer.go_forward();
+        } else {
+            explorer.go_back();
+        }
+    }
+    // , and . disclose a level less or more of the journey.
+    if keys.just_pressed(KeyCode::Comma) {
+        explorer.shallower();
+    } else if keys.just_pressed(KeyCode::Period) {
+        explorer.deeper();
+    }
+}
+
+fn keyboard(
+    keys: Res<ButtonInput<KeyCode>>,
+    mut explorer: ResMut<Explorer>,
+    mut help: ResMut<KeyHelp>,
+    mut chrome: ResMut<Chrome>,
+    view: Res<GraphView>,
+    cameras: Query<(&Camera, &GlobalTransform), With<OrbitCamera>>,
+) {
+    let shift = keys.any_pressed([KeyCode::ShiftLeft, KeyCode::ShiftRight]);
+    if let Some(step) = journey_step(&keys) {
+        explorer.step(step);
+    }
+    graph_navigation(&keys, &mut explorer, shift);
+    if keys.just_pressed(KeyCode::Escape) {
+        close_topmost(&mut explorer, &mut help, &mut chrome);
+    }
+    // In a journey, I brings in every function off it that calls one on it, or leaves
+    // them out again.
+    if keys.just_pressed(KeyCode::KeyI) {
+        explorer.toggle_outside();
+    }
+    // Enter opens a journey at what the view is on.
+    if keys.just_pressed(KeyCode::Enter) {
+        explorer.open_current();
+    }
+    if keys.just_pressed(KeyCode::KeyH) {
+        help.0 = !help.0;
+    }
+    // X expands the focus's module, with none the one in the middle of the view, or
+    // shrinks it back.
+    if keys.just_pressed(KeyCode::KeyX) {
+        let middle = || {
+            let (camera, at) = cameras.single().ok()?;
+            let free = ui::areas(view.0?, &explorer).0;
+            framing::module_nearest_middle(explorer.nucleus(), camera, at, free)
+        };
+        let module = if explorer.nucleus().expanded() {
+            None
+        } else {
+            explorer.focus_module().or_else(middle)
+        };
+        explorer.toggle_expand(module);
+    }
+    if keys.just_pressed(KeyCode::Slash) {
+        chrome.search = true;
+    }
+    // - and = show fewer modules or more; with Shift, spread the map closer or wider.
+    if keys.just_pressed(KeyCode::Minus) {
+        if shift {
+            explorer.spread(false);
+        } else {
+            explorer.show_modules(true);
+        }
+    } else if keys.just_pressed(KeyCode::Equal) {
+        if shift {
+            explorer.spread(true);
+        } else {
+            explorer.show_modules(false);
+        }
+    }
+}
+
+/// Escape steps out one level, closing whatever is on top: the search box, the key
+/// list, then what the explorer has open ([`Explorer::step_out`]).
+fn close_topmost(explorer: &mut Explorer, help: &mut KeyHelp, chrome: &mut Chrome) {
+    if chrome.search {
+        chrome.search = false;
+    } else if help.0 {
+        help.0 = false;
+    } else {
+        explorer.step_out();
+    }
+}

@@ -1,0 +1,81 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/SilasMarvin/Code-Explorer"
+
+[workspace.dependencies]
+codeviz-core = { path = "crates/codeviz-core" }
+codeviz-ir = { path = "crates/codeviz-ir" }
+codeviz-layout = { path = "crates/codeviz-layout" }
+codeviz-python = { path = "crates/codeviz-python" }
+codeviz-viewer = { path = "crates/codeviz-viewer" }
+
+anyhow = "1.0.104"
+blake3 = "1.8.7"
+# Only what the viewer uses: meshes, lights and gizmo rings in 3D, egui over them, the
+# window, and PNG snapshots. No gamepad, audio, scenes, glTF, Bevy UI or text, or
+# picking (each a thread or a build the viewer does not need). bevy_post_process stays for
+# its MSAA writeback: without it egui's camera draws over a cleared texture and every
+# translucent stroke (the faint lines) comes out alpha-squared, far darker.
+bevy = { version = "0.20.0", default-features = false, features = [
+    "std",
+    "multi_threaded",
+    "async_executor",
+    "bevy_asset",
+    "bevy_log",
+    "bevy_window",
+    "bevy_winit",
+    "x11",
+    "wayland",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_pbr",
+    "bevy_gizmos_render",
+    "bevy_post_process",
+    "tonemapping_luts",
+    "zstd_rust",
+    "png",
+] }
+bevy_egui = { version = "0.43.1", default-features = false, features = [
+    "render",
+    "default_fonts",
+    "manage_clipboard",
+] }
+clap = { version = "4.6.7", features = ["derive"] }
+glam = "0.33.12"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+toml = "1.1.8"
+tree-sitter = "0.27.1"
+tree-sitter-python = "0.25.0"
+walkdir = "2.5.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+cast_precision_loss = "allow"
+# Newer than the toolchain the shared crates were written with; they stay as they are.
+map_unwrap_or = "allow"
+unnecessary_lazy_evaluations = "allow"
+items_after_test_module = "allow"
+
+# Bevy is unusably slow at opt-level 0.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.dev]
+opt-level = 1

@@ -1,0 +1,16 @@
+[package]
+name = "codeviz-layout"
+description = "Lays the codebase out as a map of functions and a graph of calls."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+codeviz-core.workspace = true
+codeviz-ir.workspace = true
+glam.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,18 @@
+scenarios:
+  [0] ok: completes
+  [1] error: ValueError("rejected")  (via work.reject)
+
+journey:
+   0-7    journeys.recovered
+   1-3      Store.load
+   2          ✗ error: LookupError("missing")   when id == 0 ⇒ then
+   3-5      work.reject [?]
+   4          ✗ error: ValueError("rejected")
+   5-6      work.fallback   when try ⇒ except LookupError
+   6-7      work.drain
+
+scenario [1]:
+   0-4    journeys.recovered
+   1-2      Store.load
+   2-4      work.reject [?]
+   3          ✗ error: ValueError("rejected")
