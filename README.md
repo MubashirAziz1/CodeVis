@@ -105,7 +105,5 @@ Calls it can only guess at are drawn faint. Calls made by operators, iteration a
 | `tools` | development scripts |
 
 ## License
-
-Based on [Code-Explorer](https://github.com/SilasMarvin/Code-Explorer) by Silas Marvin.
 Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
 [MIT license](LICENSE-MIT), at your option.
