@@ -5,280 +5,107 @@
 A 3D map of a Python codebase's call flow. Point it at a project, pick a function (a
 FastAPI handler, say), and follow everything it calls, level by level.
 
-This is [codeviz](../rust-code_vis) for Python. The map, the journeys, the keys and the
-document format are the original's own code; what is new is the analyzer that reads
-Python. [docs/parity.md](docs/parity.md) says why it is built that way, how the two
-compare, and where they differ.
+Your project is only read, never imported or run.
 
 ## Install
 
-You need Rust 1.99 or newer (`rustup update`), and on macOS the Xcode command line tools
-(`xcode-select --install`).
+You need Rust 1.99 or newer. macOS also needs the Xcode command line tools; Linux needs a
+C compiler, an X11 or Wayland desktop and a Vulkan driver.
 
 ```sh
+git clone https://github.com/MubashirAziz1/CodeVis.git
+cd CodeVis
 cargo install --locked --path crates/codeviz-py
-uv tool install basedpyright      # optional: resolves method calls by their types
 ```
 
-The first build compiles Bevy and takes several minutes. Python itself is not needed:
-your project is read, never imported or run. On Linux, building needs a C compiler, and
-running an X11 or Wayland desktop and a Vulkan driver.
+The first build takes several minutes.
+
+Optionally, install a type checker so that more method calls are resolved:
+
+```sh
+uv tool install basedpyright
+```
+
+pyright, ty and pyrefly work too. Choose one with `--resolve`, or use `--resolve syntax`
+for none.
 
 ## Use
+
+Try the included demo, a small FastAPI service, from this directory:
+
+```sh
+codeviz-py view demo/out/fastapi-server.json --focus orders.place
+```
+
+Then your own project:
 
 ```sh
 cd path/to/your/project
 codeviz-py view .                                   # analyze it and open the map
-codeviz-py view . --focus orders.place              # open that function's journey
-codeviz-py view . --focus 'POST /users' --depth 2   # a route's, two levels deep
-codeviz-py analyze . -o app.json                    # write the IR document instead
-codeviz-py view app.json                            # and open it later, without analyzing
+codeviz-py view . --focus orders.place              # open a function's journey
+codeviz-py view . --focus 'POST /users' --depth 2   # open a route's, two levels deep
+codeviz-py analyze . -o app.json                    # save the analysis
+codeviz-py view app.json                            # open it later
 ```
 
-`view` and `analyze` say on stderr what they found and how long each part took.
-`--focus` takes an entry's label (`POST /users`) or the end of a function's path
-(`orders.place`). Tests are left out; `--include-tests` keeps them. In this directory,
-`codeviz-py view demo/out/fastapi-server.json --focus orders.place` opens a small FastAPI
-service on one handler's journey.
+Tests are left out unless you pass `--include-tests`.
+
+## The map
+
+Each sphere is a module and each dot inside it a function. Select a function to see its
+callers and its calls, or open its **journey**: the tree of everything it calls, with a
+panel below showing the calls in the order they run.
+
+| Color | Meaning |
+| --- | --- |
+| White | the selected function, or the journey's start |
+| Violet | functions that call it |
+| Blue | functions it calls |
+| Amber | calls further down the journey |
+| Pink | the call you are on |
+
+## Keys
 
 | Key | Does |
 | --- | --- |
-| click | select a function: its callers light violet, its calls blue |
-| `Enter` | open a journey at the selection |
-| arrows | move the journey's cursor: `↓` into a call, `↑` out, `←` `→` between siblings |
-| `.` `,` | show a level more, or less, of the journey |
-| `X` | fly into a module, and back out |
-| `F` | frame what is in focus |
-| `R` | turn back to the usual view and frame everything |
-| `-` `=` | hide the modules far from the journey or the selection, a step at a time, or show them again |
-| `Shift+-` `Shift+=` | spread the map closer or wider |
+| click | select a function |
+| `Enter` | open its journey |
+| arrows | move through the journey |
+| `.` `,` | show a level more, or less |
+| `X` | zoom into a module, and back out |
+| `-` `=` | hide far modules, or show them again |
 | `/` | search |
-| `H` | list the keys that work in the mode you are in |
-| `Esc` | step out one level: the selection, the expanded module, the journey |
-| `Backspace` | back to the view before (`Shift+Backspace` forward) |
+| `F` `R` | fit what is selected, or the whole map |
+| `Backspace` | go back |
+| `Esc` | step out one level |
+| `H` | list every key |
 
-Drag to turn the map, right-drag or `Shift`-drag to pan, the wheel or a pinch to zoom.
-Hand-written documents work too: [docs/ir.md](docs/ir.md) has a minimal one.
+Drag to turn the map, right-drag to pan, scroll to zoom.
 
-## The view
+## What it understands
 
-One window, one view. Every module is a sphere and every function a dot inside its
-module's sphere; a sphere is as big as the functions it holds. A sphere is a lit,
-matte, see-through ball, shaded towards its edge; a dot is a small shaded ball, and
-what lies further back shows a little dimmer. A lit dot and its name show over
-everything else, whatever lies in front, so a journey reads from any side. The layout is worked out
-once per document, in 3D, by one rule for the modules in the world and the functions in
-each module: what calls what sits near it, and a function sits on the side of its sphere
-towards the modules it calls or is called from. Browsing, in a journey and with a module
-expanded, everything stays where the layout puts it, whatever is clicked. The view is always in one of
-two modes, and the top bar says which: `Browsing`, or `Journey ·` and where the journey
-starts.
+- **Code**: functions, methods, lambdas, closures, branches, loops, exceptions and `async`.
+- **Entry points**: FastAPI, Starlette, Flask, aiohttp and Django routes, click and typer
+  commands, celery and dramatiq tasks, `[project.scripts]` and `__main__` blocks.
 
-Each color says one thing everywhere. White: the selection, or the journey's start.
-Violet: calls into it. Blue: its own calls. Amber, darker the deeper: the journey's
-calls further down. Pink: the journey's cursor, and the one call along its path into
-it. Everything else is grey, and each
-module's sphere has a muted hue of its own, only to tell modules apart. Each role gets
-one treatment: the selection and the start a white ring, the cursor a pink fill and one
-pink ring. A call that also calls back into the start keeps its call's fill and gets a
-violet ring, and an arrow each way. A function set aside in a journey
-keeps its own fill (grey off the journey, violet if it calls the start) with a white
-ring, and its calls their own colors. What the pointer rests on gets one grey treatment
-wherever it is: a thin ring round its dot, an outline round its bar, and from a bar a
-grey line to its dot; it never lights a call. A call only guessed at is faint on the
-graph as in the panel. Every call is one straight line from its caller's dot to its
-head, short of its callee's; a dot it passes shows over it; a call crossing the view
-with neither end in it is faint.
+Calls it can only guess at are drawn faint. Calls made by operators, iteration and
+`__getattr__` are not shown.
 
-### Browse
+## Project layout
 
-With no `--focus`, the view opens browsing the whole codebase with nothing selected,
-and a faint line, one width, runs behind the spheres from each module to every module
-it calls; a module whose name has no room above its sphere is named, smaller, inside
-its top. A click on a
-function selects it where it sits: its callers light violet and its calls blue, each
-named, with arrows; their modules open where they are; nothing moves, not a function,
-not a module, not the camera. `Enter`, or a
-`Shift`-click on a function, opens a journey there. `/` searches; picking a result is a
-click on it. `Esc` clears the selection. The journey keys (arrows, `[ ]`, `, .`, `I`)
-say "Open a journey first (Enter)". Two functions of the same name in view, the
-selection's callers or calls, or in one module, are named with their type or module
-before them, wherever their names show, the search's rows too.
-
-### Journey
-
-A journey is the call tree from one start function, shown to a disclosed depth. Opening
-it is the one time the view moves for you: the camera frames it. Nothing is laid out
-again: its start, what calls the start, and its calls down to the depth disclosed light
-where they sit, their modules open, and everything else dims. Zoomed into a module, a call that leaves the
-screen is labelled where it leaves with the function at its far end. `.` (or the
-panel's `+`) shows every branch a level deeper, down to the journey's deepest; `↓` on a
-call whose calls are folded, or a click on its bar's triangle, opens that call's alone
-and steps in; `,` (or `−`) folds every branch back to a level less than the deepest
-shown, down to the start's own calls. Either end says so, nothing else moves, and the
-depth beside `−` and `+` is the deepest level shown. Whatever can fail says "can fail"
-at every depth, where it fails and every call it passes through. A closure counts as
-part of the function around it.
-
-The journey panel docks along the foot: a bar per call, left to right as they run, a
-row a level deeper, each filled like its node and numbered as the graph numbers it (`2`
-for the start's second call, `2.1` for that call's first). Dashed bars run only
-sometimes, and say when; pale ones were only guessed at, or are handed off to run later;
-a green end returns and a red one fails. Hovering a bar draws a line to its node. Above
-the start's bar, a row of violet bars lists the functions that call the start; the two
-stay put while the rows below scroll. Bars past either side are counted at that side,
-and a click on the count scrolls on.
-
-The cursor is one call of the journey. `↓`/`↑` go into a call and out to its caller,
-`←`/`→` move between the calls one caller makes, `[`/`]` step through them in the order
-they run; a click on a bar, or on a function the journey runs, moves it there. Nothing
-on screen moves but the highlight. A search picks a function the same way. A click on
-any other function selects it in place,
-with `not on this journey · Enter starts one here` in the top bar; an arrow or `Esc` goes
-back to the cursor. `↑` from the start goes up into the row of its callers, selecting
-the first in place (`calls … · Enter starts a journey here`); `←`/`→` move along the
-row, `Enter` opens that caller's journey and `↓` comes back to the start. A click on a
-caller's bar selects it the same way. `I` lights every function off the journey that
-calls the cursor's, where it sits, and `I` again lets them go; with none, it says so.
-Moving the cursor with `I` on lights some and lets others go, and moves none. `Esc` steps out one level at a time, the last opened first:
-the function selected off the journey (but after `X` on it, the module first, keeping
-it), then the module expanded, then the journey, for browsing with its start selected
-and the camera back where it stood before the journey. `Shift`-click on a
-journey's bar opens that function's journey, as anywhere.
-
-`Backspace` (or `← Back`) goes back to the view before: a selection, a journey, a
-cursor position, with the camera each had; `Shift+Backspace` (or `Forward →`) goes
-forward again. A walk with the arrows or brackets is remembered once, from where it
-began; moving along the row of the start's callers is no move of its own. Changing the
-depth is not a move of its own. A journey left and entered again opens at its first
-level.
-
-### Expand
-
-`X` flies into a module (the top bar then reads `· inside` it): that of the selection,
-the cursor or the start, else the one in the middle of the view (`--expand` with
-`--focus` opens straight into the start's). A double click on a module, on one of its
-functions or anywhere on its sphere, does the same for that module, and picks nothing:
-the selection, or the journey's cursor, stays. The camera saves where it is and comes in
-until the module fills the view, in the middle of it. The module opens where it stands, browsing or in a
-journey alike: every one of its functions drawn and named where they fit, with the
-calls among them, and nothing moves but the camera. In a journey, when the cursor
-moves to a function in another module, that module opens instead and the camera flies
-to it; moving back flies back. `X` again, `Esc`, or a double click off every function
-shrinks it back and returns the camera to exactly where it stood before the first
-module opened. `Back` and `Forward` keep it expanded; going to another journey, or
-between browsing and a journey, shrinks it back.
-
-### Hiding modules
-
-`-` hides the modules far from what the view lights, a step at a time: first every
-module more than two calls from a module holding something lit, counting calls between
-modules either way, then more than one, then all but those holding something lit; `=`
-shows them again a step at a time. Lit, in a journey, are its start, the row of its
-callers, its calls down to the depth shown and what `I` lights; browsing, the
-selection, its callers and its calls. A module hidden is not drawn at all: no sphere,
-dot, name or line. Nothing is laid out again and nothing moves, the camera neither;
-`F` and `R` frame only what shows. The level holds as the cursor moves, the depth
-changes, a module expands, and through Back and Forward; what shows follows what is lit.
-A search still finds a function in a module hidden; picking it lights it, which shows
-its module. Browsing with nothing selected nothing is lit to hide round: every module
-shows, and `-` says so. The bar along the top says each step as it is taken, and
-while modules are hidden a chip there says how far what shows reaches (`Hiding · +1
-call`, `Hiding · journey only`); a click on it shows every module again.
-
-### Camera
-
-The wheel or a pinch zooms towards the pointer, in until the module under it fills nine
-tenths of the view, drawn into it whole, out until the whole scene takes about half of
-it; a drag turns the map any way round, over the top too, with nothing laid out again
-and names holding their places until you let go; a right drag, or `Shift` with a
-drag, pans, no further than keeps the map in the view, or close in, a module near its
-middle; a drag begun on the graph goes on over the panel. `F` frames the focus: the
-selection and what it lights, the journey, or the module expanded. `R` turns back to the
-usual view and frames everything shown. A click on empty space clears the selection (in
-a journey, the function set aside) and never moves the camera. The camera moves only
-when you tell it to, on entering or leaving a journey, a `Back` or `Forward` that
-crosses between them, and expanding or shrinking, each move one short glide; besides,
-a level more draws it back when what comes in would show off the view, and expanded
-in a journey it follows the cursor.
-`H` lists the keys that do something in the mode you are in.
-
-## The model
-
-Producers write an [IR document](docs/ir.md): units (things that run), their
-containment, invocations between them, and optional control flow. Core unrolls an entry
-point into a **journey** and lists its **scenarios**, the distinct ways it can end; the
-viewer shows the happy path, and marks the calls where another outcome can fail.
-
-## Workspace
-
-| Crate | Role |
+| Path | Role |
 | --- | --- |
-| `codeviz-python` | Python producer: tree-sitter, names and types followed in process, a type checker for the rest. |
-| `codeviz-py` | CLI. |
-| `codeviz-ir`, `codeviz-core`, `codeviz-layout`, `codeviz-viewer` | The original's, copied unchanged. `tools/parity.py` fails if they stop being the same. |
-
-The original's directory is never written to, and nothing here is built from it.
-
-## What is read
-
-- **Functions**: `def`, `async def`, methods, nested functions, lambdas, and a script's
-  own top level. A module's or class's statements run at import and are left out unless
-  the module is a program. A name defined again under a condition is kept once for each,
-  with its condition.
-- **Calls**, in the order Python evaluates them, with the branch or loop they are in:
-  `if`, `match`, `for`, `while`, `try`, conditional expressions, `and`/`or`,
-  comprehensions, `with` (its `__enter__` and `__exit__`), properties read and set.
-- **How a function can end**: `return`, `raise`, `assert`, `sys.exit`. An exception is
-  followed up through its callers to the handler that catches it, by class.
-- **Work handed off**: `asyncio.create_task`, threads, executors and `task.delay` start
-  something without waiting; `asyncio.gather` and task groups run things side by side;
-  callbacks and handlers are registered.
-- **Entries**: `if __name__ == "__main__"`, `[project.scripts]`, FastAPI, Starlette,
-  Flask, aiohttp and Django routes under the prefixes they are mounted at, class-based
-  views, click and typer commands, celery and dramatiq tasks.
-
-Every Python 3 syntax through 3.15 is read. A file with a syntax error keeps what can be
-read of it. Not shown, as in the original: what operators, iteration and attribute hooks
-run (`__add__`, `__next__`, `__getattr__`).
-
-## Call resolution
-
-Names are followed first, in process: imports, re-exports and `__all__`, `self` and
-`super()` in the order Python looks methods up, annotations, what a function returns,
-what an attribute was set to, and into closures and decorators. A method that a subclass
-overrides goes to every one that may run. A parameter with no annotation is taken to be
-what the project's callers pass; such a call is marked as guessed. A method call on a
-value of unknown type is left unresolved rather than matched by its name.
-
-What an attribute call still leaves open is asked of a type checker, if one is installed:
-[basedpyright](https://docs.basedpyright.com), pyright,
-[ty](https://docs.astral.sh/ty) or [pyrefly](https://pyrefly.org), the first found in
-that order on `PATH` or in the project's `.venv`. It runs once for each project (each
-`pyproject.toml`) and only reads.
-
-```sh
-codeviz-py view . --resolve ty        # that one; an error if it is not installed
-codeviz-py view . --resolve syntax    # none
-```
-
-## Development
-
-The tasks run through [mise](https://mise.jdx.dev); each is a plain command in
-`mise.toml`.
-
-```sh
-mise run check              # fmt, clippy, tests
-mise run parity             # compare with the Rust original (build it first)
-mise run drive              # drive the viewer through every script
-mise run demo-docs          # regenerate demo/out/fastapi-server.json
-mise run demo               # the demo, on the journey of POST /users/{id}/orders
-```
-
-The tests that need a type checker run with each one installed, and say so if there is
-none. See [docs/harness.md](docs/harness.md) for the viewer's scripts.
+| `crates/codeviz-py` | command line |
+| `crates/codeviz-python` | Python analyzer |
+| `crates/codeviz-ir` | document format |
+| `crates/codeviz-core` | journeys and the ways they can end |
+| `crates/codeviz-layout` | 3D layout |
+| `crates/codeviz-viewer` | 3D viewer |
+| `demo` | example FastAPI project |
+| `tools` | development scripts |
 
 ## License
 
+Based on [Code-Explorer](https://github.com/SilasMarvin/Code-Explorer) by Silas Marvin.
 Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
 [MIT license](LICENSE-MIT), at your option.
