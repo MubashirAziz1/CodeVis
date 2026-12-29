@@ -3,3 +3,6 @@ target/
 .venv/
 __pycache__/
 *.pyc
+docs/harness.md
+docs/ir.md
+
