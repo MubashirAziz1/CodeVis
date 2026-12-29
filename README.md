@@ -1,6 +1,6 @@
-# Codeviz for Python Codebases
+# Codevis for Python Codebases
 
-![CodeViz: a 3D map of your codebase's call flow](docs/thumbnail.jpg)
+![CodeVizs: a 3D map of your codebase's call flow](docs/thumbnail.jpg)
 
 A 3D map of a Python codebase's call flow. Point it at a project, pick a function (a
 FastAPI handler, say), and follow everything it calls, level by level.
